@@ -1,0 +1,32 @@
+{
+  "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "inAmount": "100000000",
+  "outputMint": "So11111111111111111111111111111111111111112",
+  "outAmount": "1048000000",
+  "otherAmountThreshold": "1046000000",
+  "swapMode": "ExactIn",
+  "slippageBps": 50,
+  "platformFee": null,
+  "priceImpactPct": "0.0042",
+  "routePlan": [
+    {
+      "swapInfo": {
+        "ammKey": "Raydium",
+        "label": "raydium",
+        "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmount": "100000000",
+        "outAmount": "1048000000",
+        "feeAmount": "30000",
+        "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      "percent": 100,
+      "bps": 10000
+    }
+  ],
+  "contextSlot": 123456789,
+  "timeTaken": 0.12,
+  "swapUsdValue": "100.12",
+  "simplerRouteUsed": true,
+  "mostReliableAmmsQuoteReport": null
+}

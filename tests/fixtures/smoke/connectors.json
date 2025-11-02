@@ -1,0 +1,79 @@
+{
+  "connectors": [
+    {
+      "source": "RAYDIUM",
+      "swap_program": "11111111111111111111111111111111",
+      "accounts": [
+        "So11111111111111111111111111111111111111112",
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      ],
+      "pairs": [
+        {
+          "input_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "output_mint": "So11111111111111111111111111111111111111112",
+          "input_decimals": 6,
+          "output_decimals": 9,
+          "price": 0.0105,
+          "price_impact_bps": 18,
+          "fee_bps": 12
+        },
+        {
+          "input_mint": "So11111111111111111111111111111111111111112",
+          "output_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "input_decimals": 9,
+          "output_decimals": 6,
+          "price": 101.8000,
+          "price_impact_bps": 22,
+          "fee_bps": 14
+        }
+      ]
+    },
+    {
+      "source": "ORCA",
+      "swap_program": "11111111111111111111111111111111",
+      "accounts": [
+        "So11111111111111111111111111111111111111112",
+        "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      ],
+      "pairs": [
+        {
+          "input_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "output_mint": "So11111111111111111111111111111111111111112",
+          "input_decimals": 6,
+          "output_decimals": 9,
+          "price": 0.0103,
+          "price_impact_bps": 26,
+          "fee_bps": 15
+        },
+        {
+          "input_mint": "So11111111111111111111111111111111111111112",
+          "output_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "input_decimals": 9,
+          "output_decimals": 6,
+          "price": 102.2000,
+          "price_impact_bps": 24,
+          "fee_bps": 16
+        }
+      ]
+    },
+    {
+      "source": "JUPITER",
+      "swap_program": "11111111111111111111111111111111",
+      "accounts": [
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+      ],
+      "pairs": [
+        {
+          "input_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "output_mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "input_decimals": 6,
+          "output_decimals": 6,
+          "price": 1.0001,
+          "price_impact_bps": 5,
+          "fee_bps": 4
+        }
+      ]
+    }
+  ]
+}

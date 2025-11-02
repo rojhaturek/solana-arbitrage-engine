@@ -1,0 +1,26 @@
+{
+  "id": "mocked-keys-response",
+  "success": true,
+  "data": [
+    {
+      "programId": "675kPX9MHTjS2ztXdH8dU4icDhCh5ioGj6N7C6V47R55",
+      "id": "7ZDDJqzGwdrDam6DCe4k74vNysGEKM2Sxkrs9jwELSeN",
+      "authority": "9LiF6X8mRndZ2Dcu7gTL8VN1aQLNCETGkj6CsFdx2145",
+      "openOrders": "6DRFhtdbZ604BghBfRECQsGJvVkf4LhLFhmLBLx9akmV",
+      "targetOrders": null,
+      "marketProgramId": "srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX",
+      "marketId": "6V2YzuaVJ822xnAmBCx8JGp89iv8sD7D3dvz18XDCRpS",
+      "marketAuthority": "7yJfQ2b7Wmi616aujNFf5qyfhdG6DJbpoJz1UFYcSbL5",
+      "marketBaseVault": "6ESntMjQbKDsJALw3tXeUpeD9E4wpCoskVPXfymgLgeg",
+      "marketQuoteVault": "fYC8GDn4fVJjiFjZcAxeKwhH3Rh1mSZKKyQoiXhrYgU",
+      "marketBids": "AvnDbc4fkJAMZFaE7YJBGxUGm66bQHZmjuGAg5qsu7CG",
+      "marketAsks": "DgqfWatskfzxvtPKyMnFxJLXqvDuqdWmGxFXSrtY4KYi",
+      "marketEventQueue": "DuTnY7uDPqsnPhEFhc8nsWqs1hHraVnZJm6L1ZeRdfZ5",
+      "lookupTableAccount": null,
+      "vault": {
+        "A": "CDo3FA3NkFL5nTT3P7UBSLEzig1PZ3bB5m1E5s2VnjXC",
+        "B": "5R9EYvxMeALkNvztNFVQVw1Gc7YhcUM3FZ3VAbAVRDyo"
+      }
+    }
+  ]
+}

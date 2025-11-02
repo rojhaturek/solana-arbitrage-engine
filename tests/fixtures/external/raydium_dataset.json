@@ -1,0 +1,29 @@
+{
+  "official": [
+    {
+      "id": "DatasetSOLUSDC",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "programId": "675kPX9MHTjS2ztXdH8dU4icDhCh5ioGj6N7C6V47R55",
+      "authority": "C2t7yr5Q9MnmXEXAMPLEAUTHORITY1111111111111",
+      "openOrders": "4Rzp4vEoQexampleOpenOrders11111111111111111",
+      "targetOrders": null,
+      "marketProgramId": "9xQeWvG816bUx9EPBBRSexampleMarketProgramId",
+      "marketId": "HxLrfnsFexampleMarketId9999999999999999999",
+      "marketAuthority": "marketAuthExample1111111111111111111111111",
+      "marketBaseVault": "6S3VpftExampleMarketBaseVaultAAAAAAAAAA",
+      "marketQuoteVault": "6S3VpftExampleMarketQuoteVaultBBBBBBBB",
+      "marketBids": "9q35ExampleMarketBidsCCCCCCCCCCCCCCCCCC",
+      "marketAsks": "9q35ExampleMarketAsksDDDDDDDDDDDDDDDDDD",
+      "marketEventQueue": "9q35ExampleMarketEventQueueEEEEEEEEEEEE",
+      "lookupTableAccount": null,
+      "baseVault": "6S3VpftExampleBaseVaultFFFFFFFFFFFFFFF",
+      "quoteVault": "6S3VpftExampleQuoteVaultGGGGGGGGGGGGGG",
+      "baseDecimals": 6,
+      "quoteDecimals": 9,
+      "price": 0.01055,
+      "lpFeeRate": 0.0025,
+      "tvl": 31000000.0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package jito.searcher.v1;
+
+message BundleSubmitRequest {
+  repeated bytes transactions = 1;
+}
+
+message BundleSubmitResponse {
+  string status = 1;
+}
+
+service SearcherService {
+  rpc SubmitBundle (BundleSubmitRequest) returns (BundleSubmitResponse);
+}
+
+

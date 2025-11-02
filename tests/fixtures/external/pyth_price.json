@@ -1,0 +1,14 @@
+{
+  "price": {
+    "exponent": -8,
+    "price": 102345678,
+    "conf": 1200
+  },
+  "ema_price": {
+    "exponent": -8,
+    "price": 102145678,
+    "conf": 900
+  },
+  "publish_time": 1714051200,
+  "status": "trading"
+}

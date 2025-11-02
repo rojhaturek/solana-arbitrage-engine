@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "7ZDDJqzGwdrDam6DCe4k74vNysGEKM2Sxkrs9jwELSeN",
+      "programId": "675kPX9MHTjS2ztXdH8dU4icDhCh5ioGj6N7C6V47R55",
+      "mintA": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6
+      },
+      "mintB": {
+        "address": "So11111111111111111111111111111111111111112",
+        "symbol": "SOL",
+        "name": "Solana",
+        "decimals": 9
+      },
+      "price": 0.01045,
+      "mintAmountA": 28349215.73,
+      "mintAmountB": 271230.21,
+      "feeRate": 0.0025,
+      "tvl": 28097834.91
+    }
+  ]
+}

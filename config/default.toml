@@ -1,0 +1,256 @@
+# Default configuration
+network = "mainnet"
+exec_mode = "shadow"  # Start in shadow mode by default
+http_bind = "0.0.0.0:8080"
+admin_token = "change-me"  # Replace with a strong admin token (e.g. pwgen -s 32)
+keypair_path = "./keypair.json"
+
+rpc_http_urls = [
+    "https://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY",
+    "https://secondary-rpc-provider.example.com"
+]
+rpc_ws_urls = [
+    "wss://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY",
+    "wss://secondary-rpc-provider.example.com"
+]
+rpc_timeout_ms = 5000
+rpc_max_concurrency = 64
+rpc_rps = 50
+
+priority_fee_microlamports = 20000  # 0.02 SOL = ~$3.70 priority fee
+max_slippage_bps = 150  # %1.5 max slippage
+min_pnl_usd = -15.0  # Test mode: allow deeper negative pnl
+daily_stop_loss_usd = 500.0  # Daily stop-loss limit
+max_notional_usd = 20000.0  # Maximum notional size per trade
+allow_list = []
+deny_list = []
+
+[flash_loan]
+enabled = true
+lender = "marginfi"
+base_mint = "So11111111111111111111111111111111111111112"  # WSOL
+max_borrow_base = 10.0   # Borrow up to 10 SOL to begin (lower risk)
+min_pnl_usd = -15.0
+min_pnl_base = -1.0
+max_slippage_bps = 150  # %1.5 maksimum slippage
+max_price_impact_bps = 300  # %3.0 maksimum price impact
+compute_units = 1600000  # Yeterli compute units
+priority_fee_micro_lamports = [15000, 30000, 60000]  # Aggressive priority fee tiers (fast execution)
+whitelist_mints = [
+    "So11111111111111111111111111111111111111112",      # SOL
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",   # USDC
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",   # USDT
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",   # JUP
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",   # BONK
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",   # JTO
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",   # PYTH
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",   # WIF
+    "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",   # mSOL
+    "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",   # jitoSOL
+]
+
+[flash_loan.token_amounts]
+"So11111111111111111111111111111111111111112" = 2.0        # 2 SOL
+"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" = 350.0     # ~350 USDC (~2 SOL)
+"Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB" = 350.0     # ~350 USDT
+
+[flash_loan.marginfi]
+program_id = "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA"    # marginfi v2 (production)
+marginfi_group = "4qp6Fx6tnZkY5Wropq9wUYgtFxXKwE6viZxFHg3rdAG8" # ana grup (main pool)
+marginfi_account = "REPLACE_WITH_MARGINFI_ACCOUNT" # Provide your marginfi account
+observation_accounts = []                                      # Opsiyonel: Switchboard/Pyth push oracle PDA'leri
+
+[[flash_loan.marginfi.tokens]]
+mint = "So11111111111111111111111111111111111111112" # WSOL
+bank = "CCKtUs6Cgwo4aaQUmBPmyoApH2gUDErxNZCAntD6LYGh"
+liquidity_vault = "2eicbpitfJXDwqCuFAmPgDP7t2oUotnAzbGzRKLMgSLe"
+liquidity_vault_authority = "DD3AeAssFvjqTvRTrRAtpfjkBF8FpVKnFuwnMLN9haXD"
+oracle_price_account = "4Hmd6PdjVA9auCoScE12iaBogfwS4ZXQ6VZoBeqanwWW"
+observation_accounts = []
+
+[[flash_loan.marginfi.tokens]]
+mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" # USDC
+bank = "2s37akK2eyBbp8DZgCm7RtsaEz8eJP3Nxd4urLHQv7yB"
+liquidity_vault = "7jaiZR5Sk8hdYN9MxTpczTcwbWpb5WEoxSANuUwveuat"
+liquidity_vault_authority = "3uxNepDbmkDNq6JhRja5Z8QwbTrfmkKP8AKZV5chYDGG"
+oracle_price_account = "Dpw1EAVrSB1ibxiDQyTAW6Zip3J4Btk2x4SgApQCeFbX"
+observation_accounts = []
+
+[[flash_loan.marginfi.tokens]]
+mint = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB" # USDT
+bank = "HmpMfL8942u22htC4EMiWgLX931g3sacXFR6KjuLgKLV"
+liquidity_vault = "77t6Fi9qj4s4z22K1toufHtstM8rEy7Y3ytxik7mcsTy"
+liquidity_vault_authority = "9r6z6KgkEytHCdQWNxvDQH98PsfU98f1m5PCg47mY2XE"
+oracle_price_account = "HT2PLQBcG5EiCcNSaMHAjSgd9F98ecpATbk4Sk5oYuM"
+observation_accounts = []
+
+[jup]
+base_url = "https://public.jupiterapi.com"
+quote_endpoints = ["/quote"]
+swap_url = "https://public.jupiterapi.com/swap"
+max_rps = 3
+rate_limit_burst = 3
+retry_attempts = 3
+retry_backoff_ms = 250
+retry_backoff_max_ms = 2500
+
+[raydium]
+enabled = false
+base_url = "https://api.raydium.io"
+quote_endpoints = ["/pools/info/list-v2"]
+swap_endpoints = ["/pools/info/list-v2"]
+rate_limit_cooldown_min_secs = 30
+rate_limit_cooldown_max_secs = 600
+dataset_snapshot_path = "data/raydium_snapshot.json"
+dataset_ttl_secs = 600
+
+[orca]
+base_url = "https://api.orca.so"
+quote_endpoints = ["/v1/whirlpool/list"]
+
+[oracle]
+max_price_deviation_bps = 500
+primary_source = "jupiter"
+
+[[oracle.tokens]]
+symbol = "SOL"
+mint = "So11111111111111111111111111111111111111112"
+decimals = 9
+
+[[oracle.tokens]]
+symbol = "USDC"
+mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+decimals = 6
+stable = true
+
+[[oracle.tokens]]
+symbol = "USDT"
+mint = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+decimals = 6
+stable = true
+
+[[oracle.tokens]]
+symbol = "JUP"
+mint = "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+decimals = 6
+
+[[oracle.tokens]]
+symbol = "BONK"
+mint = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+decimals = 5
+
+[[oracle.tokens]]
+symbol = "JTO"
+mint = "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"
+decimals = 9
+
+[[oracle.tokens]]
+symbol = "PYTH"
+mint = "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+decimals = 6
+
+[[oracle.tokens]]
+symbol = "WIF"
+mint = "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+decimals = 6
+
+[[oracle.tokens]]
+symbol = "mSOL"
+mint = "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So"
+decimals = 9
+
+[[oracle.tokens]]
+symbol = "jitoSOL"
+mint = "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"
+decimals = 9
+
+[arbitrage]
+dexes = ["raydium", "orca", "jupiter"]
+max_route_hops = 3  # 3-hop triangular arbitrage aktif (A→B→C→A)
+min_spread_bps = 30  # Lower spread threshold to capture more opportunities
+route_timeout_ms = 3000
+
+[jito]
+enabled = true
+relay_urls = [
+    "https://mainnet.block-engine.jito.wtf/api/v1",
+    "https://frankfurt.mainnet.block-engine.jito.wtf/api/v1",
+    "https://london.mainnet.block-engine.jito.wtf/api/v1"
+]
+tip_lamports = 5000
+simulate_bundle = true
+status_poll_interval_ms = 1200
+status_poll_attempts = 15
+
+[auto_run]
+enabled = true
+slot_reactive = false
+slot_commitment = "confirmed"
+poll_interval_ms = 3000  # Scan every 3 seconds
+quote_timeout_ms = 1000  # 1 saniye quote timeout
+max_routes = 20          # Evaluate more candidate routes
+max_routes_ceiling = 50  # Daha fazla paralel route
+min_profit_usd = -15.0   # Minimum profit threshold (testing)
+stop_after_first_trade = true
+max_price_impact_bps = 1000  # Very aggressive price impact limit
+max_concurrent_trades = 3   # Up to three concurrent trades
+route_dedup_window_slots = 4
+token_pairs = [
+    # SOL / USDC
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v-So11111111111111111111111111111111111111112",
+    "So11111111111111111111111111111111111111112-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    # USDC / USDT
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v-Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    # SOL / USDT
+    "So11111111111111111111111111111111111111112-Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB-So11111111111111111111111111111111111111112",
+    # SOL / BONK
+    "So11111111111111111111111111111111111111112-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263-So11111111111111111111111111111111111111112",
+    # SOL / JUP
+    "So11111111111111111111111111111111111111112-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN-So11111111111111111111111111111111111111112",
+    # SOL / PYTH
+    "So11111111111111111111111111111111111111112-HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3-So11111111111111111111111111111111111111112",
+    # SOL / WIF
+    "So11111111111111111111111111111111111111112-EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm-So11111111111111111111111111111111111111112",
+    # SOL / JTO
+    "So11111111111111111111111111111111111111112-jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL-So11111111111111111111111111111111111111112",
+    # SOL / mSOL
+    "So11111111111111111111111111111111111111112-mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+    "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So-So11111111111111111111111111111111111111112",
+    # SOL / jitoSOL
+    "So11111111111111111111111111111111111111112-J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+    "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn-So11111111111111111111111111111111111111112",
+    # Cross-token edges for triangular routes
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263-HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN-HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263-EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm-JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN-EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL-HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3-jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v-mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+    "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v-J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+    # Cross edges including mid-liquidity tokens
+]
+
+[auto_run.token_amount_overrides]
+"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" = 500000.0    # BONK ~0.5M tokens (~$12)
+"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" = 200.0        # JUP ~200 tokens
+"HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3" = 200.0       # PYTH
+"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" = 60.0        # WIF
+"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL" = 60.0         # JTO
+"mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So" = 5.0          # mSOL
+"J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn" = 5.0         # jitoSOL

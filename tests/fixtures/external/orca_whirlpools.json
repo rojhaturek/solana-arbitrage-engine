@@ -1,0 +1,26 @@
+{
+  "whirlpools": [
+    {
+      "address": "OrcaWhirlpoolSOLUSDC",
+      "tokenA": {
+        "mint": "So11111111111111111111111111111111111111112",
+        "symbol": "SOL",
+        "name": "Solana",
+        "decimals": 9,
+        "whitelisted": true
+      },
+      "tokenB": {
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6,
+        "whitelisted": true
+      },
+      "price": 97.6543,
+      "lpFeeRate": 0.0006,
+      "tvl": 4500000.0,
+      "tickSpacing": 64,
+      "whitelisted": true
+    }
+  ]
+}
